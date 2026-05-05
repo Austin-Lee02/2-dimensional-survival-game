@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ukf4fexxaqq2"]
+
+[ext_resource type="Texture2D" uid="uid://dge2nai8q0j28" path="res://sprites/player_placeholder.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://nv55hqfsvvyy" path="res://scenes/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(8, 14)
+
+[node name="Player" type="CharacterBody2D" unique_id=1754426915]
+collision_mask = 122
+script = ExtResource("1_g2els")
+
+[node name="PlayerImage" type="Sprite2D" parent="." unique_id=282364476]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1673373059]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=908360400]
+zoom = Vector2(5, 5)
+
+[node name="SwingTimer" type="Timer" parent="." unique_id=76640571]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="SwingTimer" to="." method="_on_swing_timer_timeout"]
